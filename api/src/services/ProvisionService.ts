@@ -12,7 +12,7 @@ export interface PeerConfig {
 }
 
 export class ProvisionService {
-  constructor(private wss: WebSocketServer) {}
+  constructor() {}
 
   /**
    * Provision a new peer/tunnel for a device on a specific node.

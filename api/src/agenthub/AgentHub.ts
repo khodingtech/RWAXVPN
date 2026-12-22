@@ -13,11 +13,20 @@ export class AgentHub {
   private connections: Map<string, AgentConnection> = new Map(); // node_id -> connection
 
   constructor(private port: number = 3001) {
-    this.wss = new WebSocketServer({ port });
-    this.setupWebSocketServer();
+    try {
+      this.wss = new WebSocketServer({ port });
+      this.setupWebSocketServer();
+    } catch (err) {
+      console.error(`❌ Failed to start WebSocket server on port ${port}:`, err);
+      process.exit(1);
+    }
   }
 
   private setupWebSocketServer(): void {
+    this.wss.on('error', (err) => {
+      console.error('[AgentHub] WebSocket server error:', err);
+    });
+
     this.wss.on('connection', (ws: WebSocket, req) => {
       const authHeader = req.headers.authorization;
       if (!authHeader || !authHeader.startsWith('Bearer ')) {

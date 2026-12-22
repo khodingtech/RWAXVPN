@@ -1,72 +1,72 @@
-version: '3.8'
+version: '3.9'
 
 services:
+  # PostgreSQL Database
   postgres:
     image: postgres:16-alpine
-    container_name: rwaxvpn-postgres
+    container_name: rwaxvpn-db
     environment:
       POSTGRES_USER: rwaxvpn
       POSTGRES_PASSWORD: rwaxvpn
       POSTGRES_DB: rwaxvpn
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
-    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rwaxvpn"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # Redis Cache
   redis:
     image: redis:7-alpine
     container_name: rwaxvpn-redis
     ports:
       - "6379:6379"
-    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # RWAXVPN Control Plane API
   api:
     build:
       context: ./api
       dockerfile: Dockerfile
     container_name: rwaxvpn-api
     environment:
-      - NODE_ENV=development
-      - PORT=3000
-      - DATABASE_URL=postgresql://rwaxvpn:rwaxvpn@postgres:5432/rwaxvpn
-      - REDIS_URL=redis://redis:6379
-      - JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-      - SYBIL_IP_HMAC_SECRET=your-hmac-secret-change-this-too
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://rwaxvpn:rwaxvpn@postgres:5432/rwaxvpn
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-jwt-secret-change-in-production-use-32-chars
+      SYBIL_IP_HMAC_SECRET: dev-sybil-secret-change-in-production-use-32-chars
+      AGENT_WS_URL: ws://localhost:3001
+      CORS_ORIGIN: "http://localhost:3000,http://localhost:3001"
     ports:
       - "3000:3000"
       - "3001:3001"
     depends_on:
-      - postgres
-      - redis
-    restart: unless-stopped
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run migrate && npm run dev"
+    networks:
+      - rwaxvpn
 
-  node-agent:
-    build:
-      context: ./node-agent
-      dockerfile: Dockerfile
-    container_name: rwaxvpn-node-agent
-    environment:
-      - NODE_ID=jhb-01
-      - NODE_TOKEN=test-node-token-12345
-      - API_WS_URL=ws://api:3001
-      - WIREGUARD_IFACE=wg0
-      - WIREGUARD_PORT=51820
-      - IDLE_EXPIRY_MINUTES=10
-      - REPORT_INTERVAL_SEC=60
-    cap_add:
-      - NET_ADMIN
-      - SYS_ADMIN
-    sysctls:
-      - net.ipv4.ip_forward=1
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    ports:
-      - "51820:51820/udp"
-    depends_on:
-      - api
-    restart: unless-stopped
-    privileged: true
+networks:
+  rwaxvpn:
+    driver: bridge
 
 volumes:
   postgres_data:
+  redis_data:

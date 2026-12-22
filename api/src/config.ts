@@ -44,7 +44,13 @@ export function loadConfig(): Config {
   });
 
   if (!parsed.success) {
-    console.error('Configuration validation failed:', parsed.error.flatten());
+    const missingFields = parsed.error.flatten().fieldErrors;
+    console.error('❌ Configuration validation failed:');
+    console.error('Missing or invalid environment variables:');
+    Object.entries(missingFields).forEach(([field, errors]) => {
+      console.error(`  - ${field}: ${errors?.join(', ')}`);
+    });
+    console.error('\nPlease check your .env file. See .env.example for required variables.');
     process.exit(1);
   }
 

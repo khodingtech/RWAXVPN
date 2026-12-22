@@ -1,0 +1,144 @@
+════════════════════════════════════════════════════════════════════════════════
+                    SHARE THIS WITH YOUR FRIENDS
+════════════════════════════════════════════════════════════════════════════════
+
+Hey! I've built RWAXVPN - a personal VPN backend that we can use together.
+
+It's open source, fully encrypted, and you get to run your own infrastructure.
+
+📌 GITHUB REPOSITORY
+https://github.com/khoding/RWAXVPN
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 QUICK START (Choose one)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option 1: Just want to know what it is?
+  → Read: https://github.com/khoding/RWAXVPN/blob/main/FOR_FRIENDS.md
+
+Option 2: Tech friend who wants to test locally?
+  → Read: https://github.com/khoding/RWAXVPN/blob/main/QUICK_START.md
+  → Then: git clone https://github.com/khoding/RWAXVPN && cd RWAXVPN && docker-compose up
+
+Option 3: Want to know when the mobile app is ready?
+  → Star the repo (GitHub top right)
+  → Check back in Phase 2 for Android/iOS apps
+
+════════════════════════════════════════════════════════════════════════════════
+
+✨ WHAT'S INCLUDED
+
+✅ Backend VPN Control Plane (Ready now)
+✅ Full documentation for setup
+✅ Docker configuration for local testing
+✅ Security hardened, production ready
+
+🚧 Coming Soon (Phase 2)
+   - Android app (Flutter + WireGuard)
+   - iOS app (Swift + NetworkExtension)
+   - Public deployment
+
+════════════════════════════════════════════════════════════════════════════════
+
+🔐 WHAT YOU NEED TO KNOW
+
+✓ Your privacy is protected (no logs of activity)
+✓ Open source - you can audit the code
+✓ Free - Phase 1 is completely free
+✓ Encrypted - WireGuard protocol (industry standard)
+✓ Control - run your own server or use a shared one
+
+════════════════════════════════════════════════════════════════════════════════
+
+📱 WHAT'S NOT HERE YET
+
+✗ Windows .exe installer (desktop app - Phase 2+)
+✗ Mobile apps (Phase 2 - Android/iOS coming)
+✗ Fully automated setup (backend is ready, still needs deployment)
+
+What you CAN do now:
+  → Test the backend locally (requires Docker)
+  → Run it on your own server
+  → Download the source code
+
+What you WILL be able to do:
+  → Download Android/iOS app (Phase 2)
+  → Click "Connect" and browse with SA IP
+  → Manage usage/settings from app
+
+════════════════════════════════════════════════════════════════════════════════
+
+❓ FAQs
+
+Q: How do I actually use the VPN?
+A: Wait for Phase 2 (mobile app coming soon). Or test the backend if you're technical.
+
+Q: Where's the .exe?
+A: That's a desktop client (Phase 2+). Backend is a web service (deployed on servers).
+
+Q: Is it safe?
+A: Yes. Military-grade encryption (WireGuard). Open source (you can review code).
+
+Q: How much can I use?
+A: 2 GB per month. Perfect for browsing, news, light streaming.
+
+Q: What if I want billing?
+A: Phase 2. Right now it's free for friends.
+
+Q: Can I deploy my own version?
+A: Yes! See DEPLOYMENT.md in the repo.
+
+════════════════════════════════════════════════════════════════════════════════
+
+🚀 TIMELINE
+
+NOW (Phase 1)      → Backend ready, deploy when ready
+Week 2             → Mobile app development
+Week 3-4           → Android app release
+Month 2+           → iOS app release
+Phase 3+           → Advanced features
+
+════════════════════════════════════════════════════════════════════════════════
+
+📖 DOCUMENTATION GUIDE
+
+For first-time visitors:
+  1. README.md              ← Start here (project overview)
+  2. FOR_FRIENDS.md         ← Friendly explanation
+  3. INSTALL_FOR_FRIENDS.md ← Installation options
+
+For people who want to help/contribute:
+  1. QUICK_START.md         ← Local development setup
+  2. DEPLOYMENT.md          ← Production deployment
+  3. docs/design.md         ← System architecture
+
+For nerdy technical people:
+  1. docs/requirements.md   ← Feature requirements
+  2. docs/design.md         ← Full technical design
+  3. Source code in /api    ← Implementation
+
+════════════════════════════════════════════════════════════════════════════════
+
+💬 HAVE QUESTIONS?
+
+GitHub Issues: https://github.com/khoding/RWAXVPN/issues
+GitHub Discussions: https://github.com/khoding/RWAXVPN/discussions
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 NEXT STEPS
+
+1. ⭐ Star the repo (shows support)
+2. 👀 Read the docs (understand the project)
+3. 🧪 Test locally if technical (docker-compose up)
+4. ⏰ Check back in Phase 2 for mobile apps
+
+════════════════════════════════════════════════════════════════════════════════
+
+Made with ❤️ for privacy & freedom
+
+RWAXVPN — Your VPN, Your Rules, Your Server
+
+════════════════════════════════════════════════════════════════════════════════
